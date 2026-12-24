@@ -7,7 +7,7 @@ import (
 	"os"
 
 	"github.com/Rodrigo-Munoz-Salas/GeekText-Bookstore/internal/database"
-	"github.com/go-chi/chi"
+	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/cors"
 	"github.com/joho/godotenv"
 
@@ -49,6 +49,25 @@ func main() {
 		DB: db,
 	}
 
+	router := newRouter(apiCfg)
+
+	// Connecting router to an http server
+	srv := &http.Server{
+		Handler: router,
+		Addr:    ":" + portString,
+	}
+
+	// Server starts running here, handleling HTTP requests
+	// If an error ocurred, the server will inmediately stop and log the error
+	log.Printf("Server starting on port %v", portString)
+	log.Println("Database connectivity with Postgres was succesfully done!")
+	err = srv.ListenAndServe()
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func newRouter(apiCfg apiConfig) chi.Router {
 	// Creating the router to bind the endpoints
 	router := chi.NewRouter()
 
@@ -107,18 +126,5 @@ func main() {
 	// Mounting router with v1 router
 	router.Mount("/v1", v1Router)
 
-	// Connecting router to an http server
-	srv := &http.Server{
-		Handler: router,
-		Addr:    ":" + portString,
-	}
-
-	// Server starts running here, handleling HTTP requests
-	// If an error ocurred, the server will inmediately stop and log the error
-	log.Printf("Server starting on port %v", portString)
-	log.Println("Database connectivity with Postgres was succesfully done!")
-	err = srv.ListenAndServe()
-	if err != nil {
-		log.Fatal(err)
-	}
+	return router
 }
