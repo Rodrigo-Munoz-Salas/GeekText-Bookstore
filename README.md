@@ -4,7 +4,12 @@ This is a RESTful API for a ficticious bookstore called GeekText
 
 # Run App
 
-The vendor folder already has all the required modules
+Use Go 1.24 or newer. The `vendor` directory includes the Go dependencies.
+
+1. Prepare a PostgreSQL database using the Goose migrations in `sql/schema`.
+2. Set `DB_URL` to the PostgreSQL connection string and `PORT` to `8080` in your environment or a local `.env` file.
+3. Run `go run .` from the repository root.
+4. Check `http://localhost:8080/v1/health` for an HTTP 200 response.
 
 
 ## Book Browsing and Sorting Feature (by Pierson Mandell)

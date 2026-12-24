@@ -7,7 +7,7 @@ import (
 	"strconv"
 
 	"github.com/Rodrigo-Munoz-Salas/GeekText-Bookstore/internal/database"
-	"github.com/go-chi/chi"
+	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 )
 
